@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: theraflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-theraflow}
+      POSTGRES_USER: ${POSTGRES_USER:-theraflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-theraflow_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - theraflow_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-theraflow} -d ${POSTGRES_DB:-theraflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  theraflow_postgres_data:
+    name: theraflow_postgres_data

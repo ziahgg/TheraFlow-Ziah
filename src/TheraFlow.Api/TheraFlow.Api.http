@@ -1,0 +1,6 @@
+@TheraFlow.Api_HostAddress = http://localhost:5110
+
+GET {{TheraFlow.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

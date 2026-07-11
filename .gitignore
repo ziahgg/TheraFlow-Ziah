@@ -1,0 +1,82 @@
+# =========================
+# .NET / Visual Studio / Rider
+# =========================
+bin/
+obj/
+out/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.pdb
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# .NET Core / EF Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.dll.config
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# Rider
+.idea/
+*.sln.iml
+
+# =========================
+# Node / Angular
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.angular/
+dist/
+tmp/
+out-tsc/
+.sass-cache/
+connect.lock
+libpeerconnection.log
+testem.log
+typings/
+
+# Angular CLI
+/e2e/*.js
+/e2e/*.map
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+*.local.json
+appsettings.*.local.json
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
