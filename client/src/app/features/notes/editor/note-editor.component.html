@@ -1,0 +1,82 @@
+@if (note(); as n) {
+  <div class="editor-page">
+    <a routerLink="/app/notes" class="back-link">‹ All notes</a>
+
+    <header class="page-header">
+      <div class="header-title">
+        <h1>Session note</h1>
+        <app-badge [status]="n.status" />
+      </div>
+
+      @if (n.status === 'Draft') {
+        <div class="header-actions">
+          <app-button variant="secondary" [disabled]="draftForm.invalid || saving()" (click)="saveDraft()">
+            {{ saving() ? 'Saving…' : 'Save draft' }}
+          </app-button>
+          <app-button variant="primary" (click)="openSignDialog()">Sign note</app-button>
+        </div>
+      }
+    </header>
+
+    @if (n.status === 'Draft') {
+      <form [formGroup]="draftForm">
+        <label class="field">
+          <span class="field-label">Content</span>
+          <textarea formControlName="content" rows="12" placeholder="Session summary…"></textarea>
+        </label>
+
+        @if (saveError(); as message) {
+          <p class="conflict-message" role="alert">{{ message }}</p>
+        }
+      </form>
+    } @else {
+      <div class="signed-note">
+        <div class="signed-banner">
+          <strong>Signed{{ n.signedAtUtc ? ' · ' + (n.signedAtUtc | date: 'medium') : '' }}</strong>
+          <span>This content is locked and cannot be edited.</span>
+        </div>
+
+        <div class="original-content">{{ n.content }}</div>
+      </div>
+
+      <section class="amendments">
+        <div class="amendments-header">
+          <h2>Amendments</h2>
+          <app-button variant="secondary" (click)="openAmendmentDialog()">+ Add amendment</app-button>
+        </div>
+
+        @if (n.amendments.length === 0) {
+          <p class="muted">No amendments yet.</p>
+        } @else {
+          <ul class="amendment-list">
+            @for (amendment of n.amendments; track amendment.id) {
+              <li class="amendment-card">
+                <div class="amendment-meta">
+                  <span>{{ amendment.createdAtUtc | date: 'medium' }}</span>
+                  <span class="amendment-reason">{{ amendment.reason }}</span>
+                </div>
+                <p class="amendment-content">{{ amendment.content }}</p>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+
+  <app-sign-confirmation-dialog
+    [open]="signDialogOpen()"
+    [noteId]="n.id"
+    (closed)="onSignDialogClosed()"
+    (signed)="onSigned($event)"
+  />
+
+  <app-add-amendment-dialog
+    [open]="amendmentDialogOpen()"
+    [noteId]="n.id"
+    (closed)="onAmendmentDialogClosed()"
+    (added)="onAmendmentAdded()"
+  />
+} @else {
+  <p class="muted">Loading note…</p>
+}

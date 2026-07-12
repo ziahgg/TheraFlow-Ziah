@@ -1,0 +1,40 @@
+<app-modal [open]="open()" title="New appointment" (closed)="cancel()">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="appointment-form">
+    <label class="field">
+      <span class="field-label">Patient</span>
+      <select formControlName="patientId">
+        <option value="" disabled>Select a patient</option>
+        @for (patient of patients(); track patient.id) {
+          <option [value]="patient.id">{{ patient.fullName }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Date</span>
+      <input type="date" formControlName="date" />
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">Start time</span>
+        <input type="time" formControlName="startTime" />
+      </label>
+      <label class="field">
+        <span class="field-label">End time</span>
+        <input type="time" formControlName="endTime" />
+      </label>
+    </div>
+
+    @if (errorMessage(); as message) {
+      <p class="conflict-message" role="alert">{{ message }}</p>
+    }
+  </form>
+
+  <div modal-footer>
+    <app-button variant="secondary" (click)="cancel()">Back</app-button>
+    <app-button variant="primary" [disabled]="form.invalid || submitting()" (click)="submit()">
+      {{ submitting() ? 'Scheduling…' : 'Schedule appointment' }}
+    </app-button>
+  </div>
+</app-modal>

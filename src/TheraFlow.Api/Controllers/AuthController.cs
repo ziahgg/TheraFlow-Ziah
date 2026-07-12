@@ -1,8 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using TheraFlow.Api.Contracts;
+using TheraFlow.Api.Extensions;
 using TheraFlow.Api.Identity;
+using TheraFlow.Shared.Security;
 
 namespace TheraFlow.Api.Controllers;
 
@@ -53,12 +56,27 @@ public class AuthController(
         return await BuildAuthResponseAsync(user);
     }
 
+    [HttpGet("me")]
+    [Authorize]
+    public async Task<ActionResult<MeResponse>> Me()
+    {
+        var currentUser = User.ToCurrentUser();
+        var user = await userManager.FindByIdAsync(currentUser.UserId.ToString());
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        var roles = await userManager.GetRolesAsync(user);
+        return Ok(new MeResponse(user.Id, user.Email!, user.DisplayName, [.. roles]));
+    }
+
     private async Task<AuthResponse> BuildAuthResponseAsync(ApplicationUser user)
     {
         var roles = await userManager.GetRolesAsync(user);
         var token = jwtTokenService.CreateToken(user, roles);
         var expiresAtUtc = DateTime.UtcNow.AddMinutes(_jwtOptions.ExpiryMinutes);
 
-        return new AuthResponse(token, expiresAtUtc, user.Email!, [.. roles]);
+        return new AuthResponse(token, expiresAtUtc, user.Id, user.Email!, [.. roles]);
     }
 }

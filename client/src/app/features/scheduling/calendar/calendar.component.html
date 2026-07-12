@@ -1,0 +1,58 @@
+<div class="calendar-page">
+  <header class="page-header">
+    <div>
+      <h1>Calendar</h1>
+      <p class="muted">{{ weekRangeLabel() }}</p>
+    </div>
+
+    <div class="header-actions">
+      <app-button variant="secondary" (click)="previousWeek()">‹ Previous</app-button>
+      <app-button variant="secondary" (click)="nextWeek()">Next ›</app-button>
+      <app-button variant="primary" [disabled]="!therapistId()" (click)="openCreateDialog()">
+        + New appointment
+      </app-button>
+    </div>
+  </header>
+
+  @if (isLoading()) {
+    <p class="muted">Loading your calendar…</p>
+  } @else {
+    <div class="week-grid">
+      @for (day of days(); track day.getTime()) {
+        <div class="day-column" [class.is-today]="isToday(day)">
+          <div class="day-header">{{ dayHeader(day) }}</div>
+
+          <div class="day-appointments">
+            @for (appointment of appointmentsForDay(day); track appointment.id) {
+              <div class="appointment-card" [class.is-cancelled]="appointment.status === 'Cancelled'">
+                <div class="appointment-time">{{ timeRange(appointment) }}</div>
+                <div class="appointment-patient">{{ patientName(appointment) }}</div>
+                <app-badge [status]="appointment.status" />
+                @if (appointment.status === 'Scheduled') {
+                  <button type="button" class="cancel-link" (click)="openCancelDialog(appointment)">Cancel</button>
+                }
+              </div>
+            } @empty {
+              <p class="empty-day">No appointments</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
+
+<app-create-appointment-dialog
+  [open]="createDialogOpen()"
+  [therapistId]="therapistId()"
+  [patients]="patientList()"
+  (closed)="onCreateDialogClosed()"
+  (scheduled)="onAppointmentScheduled()"
+/>
+
+<app-cancel-appointment-dialog
+  [open]="cancelDialogOpen()"
+  [appointmentId]="cancellingAppointmentId()"
+  (closed)="onCancelDialogClosed()"
+  (cancelledAppointment)="onAppointmentCancelled()"
+/>

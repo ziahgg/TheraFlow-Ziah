@@ -1,0 +1,39 @@
+<div class="notes-page">
+  <header class="page-header">
+    <div>
+      <h1>Session Notes</h1>
+      <p class="muted">Your drafts and signed notes.</p>
+    </div>
+
+    <div class="header-actions">
+      <app-button variant="primary" (click)="openNewNoteDialog()">+ New note</app-button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <p class="muted">Loading notes…</p>
+  } @else if (noteList().length === 0) {
+    <p class="muted">No notes yet. Start one from a completed appointment.</p>
+  } @else {
+    <div class="notes-list">
+      @for (note of noteList(); track note.id) {
+        <button type="button" class="note-row" (click)="openNote(note)">
+          <div class="note-row-main">
+            <span class="note-patient">{{ patientName(note) }}</span>
+            @if (appointmentDate(note.appointmentId); as date) {
+              <span class="note-date">{{ date | date: 'mediumDate' }}</span>
+            }
+          </div>
+          <app-badge [status]="note.status" />
+        </button>
+      }
+    </div>
+  }
+</div>
+
+<app-new-note-dialog
+  [open]="newNoteDialogOpen()"
+  [appointments]="notableAppointments()"
+  (closed)="onNewNoteDialogClosed()"
+  (created)="onNoteCreated($event)"
+/>

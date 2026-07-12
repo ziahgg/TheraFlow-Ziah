@@ -1,8 +1,11 @@
-namespace TheraFlow.Api.Identity;
+namespace TheraFlow.Shared.Security;
 
 /// <summary>
 /// The three roles recognized across TheraFlow. Therapist sees only their own patients/notes,
 /// Admin sees everything, BillingStaff sees billing data but never clinical note content.
+/// Lives in Shared (not the Api host) because module domain/application layers need the same
+/// role names for ownership checks — e.g. Scheduling verifying a Therapist only manages their
+/// own patients' appointments.
 /// </summary>
 public static class Roles
 {

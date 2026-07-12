@@ -1,0 +1,29 @@
+<app-modal [open]="open()" title="Add an amendment" (closed)="close()">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <p class="muted">
+      This appends a new, separately-timestamped entry below the original note. The signed
+      content above is never changed.
+    </p>
+
+    <label class="field">
+      <span class="field-label">Amendment content</span>
+      <textarea formControlName="content" rows="4" placeholder="What needs to be added or corrected?"></textarea>
+    </label>
+
+    <label class="field">
+      <span class="field-label">Reason</span>
+      <input type="text" formControlName="reason" placeholder="Why is this amendment needed?" />
+    </label>
+
+    @if (errorMessage(); as message) {
+      <p class="conflict-message" role="alert">{{ message }}</p>
+    }
+  </form>
+
+  <div modal-footer>
+    <app-button variant="secondary" (click)="close()">Back</app-button>
+    <app-button variant="primary" [disabled]="form.invalid || submitting()" (click)="submit()">
+      {{ submitting() ? 'Adding…' : 'Add amendment' }}
+    </app-button>
+  </div>
+</app-modal>

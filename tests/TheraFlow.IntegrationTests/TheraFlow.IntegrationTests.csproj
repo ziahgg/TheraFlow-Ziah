@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.11" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="xunit" Version="2.5.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
@@ -23,6 +24,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\TheraFlow.Api\TheraFlow.Api.csproj" />
     <ProjectReference Include="..\..\src\TheraFlow.Shared\TheraFlow.Shared.csproj" />
+    <ProjectReference Include="..\..\src\TheraFlow.Scheduling\TheraFlow.Scheduling.csproj" />
+    <ProjectReference Include="..\..\src\TheraFlow.ClinicalNotes\TheraFlow.ClinicalNotes.csproj" />
+    <ProjectReference Include="..\..\src\TheraFlow.Billing\TheraFlow.Billing.csproj" />
+    <ProjectReference Include="..\..\src\TheraFlow.Audit\TheraFlow.Audit.csproj" />
   </ItemGroup>
 
 </Project>

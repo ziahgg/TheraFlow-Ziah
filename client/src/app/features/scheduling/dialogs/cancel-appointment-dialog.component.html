@@ -1,0 +1,21 @@
+<app-modal [open]="open()" title="Cancel appointment" (closed)="close()">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <p>This frees up the time slot. The patient's record keeps no trace of what you type here beyond the reason.</p>
+
+    <label class="field">
+      <span class="field-label">Reason</span>
+      <textarea formControlName="reason" rows="3" placeholder="e.g. Patient requested reschedule"></textarea>
+    </label>
+
+    @if (errorMessage(); as message) {
+      <p class="conflict-message" role="alert">{{ message }}</p>
+    }
+  </form>
+
+  <div modal-footer>
+    <app-button variant="secondary" (click)="close()">Keep appointment</app-button>
+    <app-button variant="danger" [disabled]="form.invalid || submitting()" (click)="submit()">
+      {{ submitting() ? 'Cancelling…' : 'Cancel appointment' }}
+    </app-button>
+  </div>
+</app-modal>

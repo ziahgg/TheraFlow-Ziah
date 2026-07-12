@@ -9,7 +9,10 @@ public class OutboxMessage
 {
     public Guid Id { get; set; } = Guid.NewGuid();
 
-    /// <summary>Assembly-qualified type name of the domain event, used to deserialize <see cref="Payload"/>.</summary>
+    /// <summary>
+    /// CLR full name (namespace + type, no assembly qualification) of the domain event, used to
+    /// look up the concrete type in <see cref="DomainEventTypeCatalog"/> when deserializing <see cref="Payload"/>.
+    /// </summary>
     public required string Type { get; set; }
 
     /// <summary>JSON-serialized domain event payload.</summary>

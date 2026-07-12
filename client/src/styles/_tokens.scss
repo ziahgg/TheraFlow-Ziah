@@ -1,0 +1,69 @@
+// Design tokens as CSS custom properties, not SCSS variables — lets a future dark theme (or
+// per-role accent) redefine these at runtime by swapping a class on :root, no component changes.
+
+:root {
+  // --- Palette ---
+  // A calm, low-saturation clinical palette: warm neutral background (not stark white — easier
+  // on the eyes for a screen people may look at for a full clinic shift), a single teal accent
+  // (trust/calm without leaning medical-cliché blue), and desaturated semantic colors for status.
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f3f1ee;
+  --color-border: #e4e0da;
+  --color-border-strong: #cfc9c0;
+
+  --color-text: #2b2a28;
+  --color-text-muted: #6b6660;
+  --color-text-faint: #99938a;
+
+  // #1f6d63 on white and white-on-#1f6d63 both clear WCAG AA (4.5:1) for normal text.
+  --color-accent: #1f6d63;
+  --color-accent-hover: #17544c;
+  --color-accent-soft: #e3efed;
+  --color-accent-contrast: #ffffff;
+
+  --color-danger: #b3453f;
+  --color-danger-soft: #f7e6e4;
+  --color-warning: #a8752c;
+  --color-warning-soft: #f6ecdc;
+  --color-success: #3c7a4e;
+  --color-success-soft: #e5f0e7;
+  --color-info: #3a6ea5;
+  --color-info-soft: #e6eef6;
+
+  // --- Spacing scale (4px base) ---
+  --space-1: 0.25rem; // 4px
+  --space-2: 0.5rem; // 8px
+  --space-3: 0.75rem; // 12px
+  --space-4: 1rem; // 16px
+  --space-5: 1.5rem; // 24px
+  --space-6: 2rem; // 32px
+  --space-8: 3rem; // 48px
+  --space-10: 4rem; // 64px
+
+  // --- Typography ---
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --line-height-base: 1.5;
+
+  // --- Shape ---
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  // --- Elevation (kept subtle on purpose — flat, calm surfaces, not card-soup) ---
+  --shadow-sm: 0 1px 2px rgba(43, 42, 40, 0.06);
+  --shadow-md: 0 4px 16px rgba(43, 42, 40, 0.08);
+  --shadow-focus: 0 0 0 3px var(--color-accent-soft);
+
+  // --- Motion ---
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+}

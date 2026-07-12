@@ -1,0 +1,72 @@
+<div class="billing-page">
+  <header class="page-header">
+    <div>
+      <h1>Billing</h1>
+      <p class="muted">Invoices generated automatically when a session is completed.</p>
+    </div>
+  </header>
+
+  <div class="filter-tabs">
+    @for (filter of statusFilters; track filter) {
+      <button
+        type="button"
+        class="filter-tab"
+        [class.active]="activeFilter() === filter"
+        (click)="setFilter(filter)"
+      >
+        {{ filter }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Loading invoices…</p>
+  } @else if (filteredInvoices().length === 0) {
+    <p class="muted">No invoices in this status.</p>
+  } @else {
+    <table class="invoice-table">
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Issued</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Paid</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (invoice of filteredInvoices(); track invoice.id) {
+          <tr>
+            <td class="mono">{{ invoice.id.slice(0, 8) }}</td>
+            <td>{{ invoice.issuedAtUtc | date: 'mediumDate' }}</td>
+            <td>{{ invoice.amount | currency }}</td>
+            <td><app-badge [status]="invoice.status" /></td>
+            <td>{{ invoice.paidAtUtc ? (invoice.paidAtUtc | date: 'mediumDate') : '—' }}</td>
+            <td>
+              <div class="actions">
+                @if (invoice.status === 'Draft') {
+                  <app-button variant="secondary" (click)="submitInvoice(invoice)">Mark submitted</app-button>
+                }
+                @if (invoice.status === 'Submitted') {
+                  <app-button variant="secondary" (click)="markOverdue(invoice)">Mark overdue</app-button>
+                  <app-button variant="primary" (click)="openPaymentDialog(invoice)">Record payment</app-button>
+                }
+                @if (invoice.status === 'Overdue') {
+                  <app-button variant="primary" (click)="openPaymentDialog(invoice)">Record payment</app-button>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+<app-record-payment-dialog
+  [open]="paymentDialogOpen()"
+  [invoice]="selectedInvoice()"
+  (closed)="onPaymentDialogClosed()"
+  (recorded)="onPaymentRecorded()"
+/>

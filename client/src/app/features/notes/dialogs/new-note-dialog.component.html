@@ -1,0 +1,34 @@
+<app-modal [open]="open()" title="New session note" (closed)="close()">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label class="field">
+      <span class="field-label">Appointment</span>
+      <select formControlName="appointmentId">
+        <option value="" disabled>Select an appointment</option>
+        @for (appointment of appointments(); track appointment.id) {
+          <option [value]="appointment.id">
+            {{ appointment.startUtc | date: 'mediumDate' }} · {{ formatTime(appointment.startUtc) }}
+          </option>
+        }
+      </select>
+      @if (appointments().length === 0) {
+        <span class="field-hint">Every appointment already has a note.</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="field-label">Note content</span>
+      <textarea formControlName="content" rows="6" placeholder="Session summary…"></textarea>
+    </label>
+
+    @if (errorMessage(); as message) {
+      <p class="conflict-message" role="alert">{{ message }}</p>
+    }
+  </form>
+
+  <div modal-footer>
+    <app-button variant="secondary" (click)="close()">Back</app-button>
+    <app-button variant="primary" [disabled]="form.invalid || submitting()" (click)="submit()">
+      {{ submitting() ? 'Creating…' : 'Create draft' }}
+    </app-button>
+  </div>
+</app-modal>

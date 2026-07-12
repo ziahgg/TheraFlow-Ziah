@@ -1,0 +1,18 @@
+<app-modal [open]="open()" title="Sign this note?" (closed)="close()">
+  <p class="warning-text">
+    <strong>Signing is permanent.</strong> Once signed, the content is locked — you will never be
+    able to edit it again, even to fix a typo. Any future correction has to be recorded as a
+    separate, timestamped amendment underneath the original.
+  </p>
+
+  @if (errorMessage(); as message) {
+    <p class="conflict-message" role="alert">{{ message }}</p>
+  }
+
+  <div modal-footer>
+    <app-button variant="secondary" (click)="close()">Keep editing</app-button>
+    <app-button variant="primary" [disabled]="submitting()" (click)="confirm()">
+      {{ submitting() ? 'Signing…' : 'Sign permanently' }}
+    </app-button>
+  </div>
+</app-modal>
